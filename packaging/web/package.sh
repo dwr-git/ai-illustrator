@@ -18,6 +18,7 @@ HERE="$ROOT/packaging/web"
 
 if [[ "${1:-}" != "--skip-build" ]]; then
   command -v trunk >/dev/null || { echo "error: trunk not found (cargo install trunk --locked)" >&2; exit 1; }
+  python3 "$ROOT/studio/build/prepare.py"
   (cd "$ROOT/apps/vectorcraft-web" && trunk build --release)
   (cd "$ROOT/apps/vectorcraft-web-boot" && trunk build --release)
 fi
@@ -56,6 +57,9 @@ mkdir -p "$WORK/$NAME/app"
 cp -R "$BOOT/." "$WORK/$NAME/"
 # Fonts the app fetches on demand from ./fonts/ (craft-fonts builds only).
 if [[ -d "$APP/fonts" ]]; then cp -R "$APP/fonts" "$WORK/$NAME/"; fi
+# The plug-in worker Trunk builds beside the app (apps/vectorcraft-plugin-worker): the app starts it by
+# its loader's fixed name next to the page, and the loader names the hashed files.
+for f in "$APP"/vectorcraft-plugin-worker*; do [[ -f "$f" ]] && cp "$f" "$WORK/$NAME/"; done
 # The app's glue by its content hash, named in parts.txt (`# loader …`): a fixed name could come
 # from the browser's cache, or stay behind on the server, and an old glue can't start a new wasm.
 # The fixed name stays too, for a page from before (its boot module imports that).

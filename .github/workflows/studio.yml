@@ -31,7 +31,7 @@ jobs:
       AI_ILLUSTRATOR_BUILD: ${{ github.run_number }}
       # Шрифты для текста в документах (открытые, OFL): та же версия, что у исходного проекта.
       # Попадают в папку fonts/ рядом с приложением — грузятся с вашего сервера, не из интернета.
-      CRAFT_FONTS_REF: a71c20e30af613287c504f7e685ca8fad77752bc
+      CRAFT_FONTS_REF: 16bbfc3d451fad51971ca3f2a28c1e69e279b67c
     steps:
       - uses: actions/checkout@v4
 
@@ -44,7 +44,7 @@ jobs:
           lfs: true
 
       - name: Rust для WebAssembly
-        uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable; сборка берёт версию из rust-toolchain.toml
         with:
           targets: wasm32-unknown-unknown
 

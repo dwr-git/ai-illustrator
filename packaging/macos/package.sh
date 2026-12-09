@@ -101,14 +101,14 @@ notarize() {
 # connection there (NSURLErrorDomain -1005, "Error 68") fails them although notarization worked.
 # Both are idempotent, so retry with a pause; a missing or bad ticket still fails every try.
 stapler_retry() {
-  local try
+  local try op="$1" target="$2"
   for try in 1 2 3 4; do
-    xcrun stapler "$1" "$2" && return 0
+    xcrun stapler "$op" "$target" && return 0
     [[ "$try" = 4 ]] && break
-    echo "stapler $1 failed (try $try of 4); retrying in $((try * 20)) s" >&2
+    echo "stapler $op failed (try $try of 4); retrying in $((try * 20)) s" >&2
     sleep $((try * 20))
   done
-  echo "error: stapler $1 $(basename "$2") failed 4 times" >&2
+  echo "error: stapler $op $(basename "$target") failed 4 times" >&2
   exit 1
 }
 
@@ -117,6 +117,9 @@ echo "==> assembling $APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 # Executable and icon carry the display name (CFBundleExecutable / CFBundleIconFile).
 cp "$WORK/bin/vectorcraft" "$APP/Contents/MacOS/VectorCraft"
+# The CLI too, beside the app: the ArtCraft Launcher finds `vectorcraft-cli` next to the app's
+# executable and registers `vectorcraft-cli mcp` for agents.
+cp "$WORK/bin/vectorcraft-cli" "$APP/Contents/MacOS/vectorcraft-cli"
 cp "$ROOT/assets/app-icon/vectorcraft.icns" "$APP/Contents/Resources/VectorCraft.icns"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@SHORT_VERSION@/$SHORT_VERSION/g" \
   -e "s/@BUILD_SHA@/${VECTORCRAFT_BUILD_SHA:-unknown}/g" \
@@ -127,7 +130,8 @@ printf 'APPL????' >"$APP/Contents/PkgInfo"
 copy_docs "$APP/Contents/Resources"
 
 # Sign inside-out: nested code first, then the bundle itself (no --deep on the final signature).
-# Today the only nested code is the main executable; frameworks/helpers would be signed here too.
+# The bundled CLI is nested executable code; sign it before sealing the app bundle.
+sign --options runtime --identifier ai.storyteller.vectorcraft-cli "$APP/Contents/MacOS/vectorcraft-cli"
 sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP/Contents/MacOS/VectorCraft"
 sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP"
 codesign --verify --strict --deep --verbose=2 "$APP"

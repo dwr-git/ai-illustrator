@@ -29,7 +29,20 @@
   window.STUDIO_CONFIG = Object.assign(window.STUDIO_CONFIG || {}, { homeUrl: CFG.homeUrl });
 
   // Тёмные темы редактора: панель помощника подстраивается под них.
-  const DARK_THEMES = new Set(['dark', 'mediumDark', 'neuDark', 'brandDark']);
+  // Редактор открывает ссылки через window.open. Кнопка «Все приложения» в его шапке ведёт на адрес-метку
+  // (studio/build/prepare.py) — по нему уходим на главную; наружу, в интернет, программа не ходит.
+  const HOME_MARK = 'https://studio.invalid/home';
+  const nativeOpen = window.open.bind(window);
+  window.open = function (url, ...rest) {
+    const u = String(url || '');
+    if (u.startsWith(HOME_MARK)) { location.href = CFG.homeUrl; return null; }
+    if (/^(https?:)?\/\//i.test(u) && !u.startsWith(location.origin)) {
+      try { toast('Ссылки на внешние сайты в этой установке отключены.'); } catch { /* панель ещё не готова */ }
+      return null;
+    }
+    return nativeOpen(url, ...rest);
+  };
+  const DARK_THEMES = new Set(['dark', 'mediumDark', 'neuDark', 'brandDark', 'brand']);
   const isDarkTheme = (id) => DARK_THEMES.has(id) || /dark/i.test(String(id || ''));
   const READ_TOOLS = new Set(['find_commands', 'get_state', 'look_at_screen']);
   // Никогда: выход, внешние ссылки, служебное, смена темы и внешнего вида (у панели своя кнопка), плагины.
@@ -1338,7 +1351,13 @@
     function start() {
       if (!CFG.files) { $('filesBtn').hidden = true; return; }
       // Редактор отдаёт документы сюда, а не скачивает их.
-      try { VC_SAVES().takesSaves = true; } catch { /* мост ещё не готов: сохранения скачиваются */ }
+      // (apps/vectorcraft-web/src/api.rs спрашивает window.STUDIO_SAVES; экспорт в другие форматы скачивается.)
+      window.STUDIO_SAVES = (path, bytes) => {
+        const name = String(path || '').split(/[\\/]/).pop();
+        if (!/\.(vectorcraft|drawcraft)$/i.test(name) || !(bytes instanceof Uint8Array)) return false;
+        window.dispatchEvent(new CustomEvent('vectorcraft:save', { detail: { name, path: String(path), bytes: bytes.slice() } }));
+        return true;
+      };
       window.addEventListener('vectorcraft:save', (e) => {
         const d = (e && e.detail) || {};
         queue = queue.then(() => onSave(d)).catch((err) => console.warn('AI Вектор: сохранение', err));
@@ -1380,9 +1399,8 @@
   }
   // Список тем вместо кнопки солнце/луна: сначала наши три, потом схемы редактора со светлым и тёмным видом.
   const THEMES = [
-    ['brand', 'Фирменная'], ['neuLight', 'Неоморфная светлая'], ['neuDark', 'Неоморфная тёмная'], null,
-    ['modern:light', 'Современная светлая'], ['modern:dark', 'Современная тёмная'],
-    ['classic:light', 'Классическая светлая'], ['classic:dark', 'Классическая тёмная'],
+    ['brand', 'Фирменная'], null,
+    ['dark', 'Тёмная'], ['mediumDark', 'Тёмно-серая'], ['mediumLight', 'Светло-серая'], ['light', 'Светлая'],
   ];
   function renderThemeMenu(current) {
     const menu = $('themeMenu');
@@ -1399,45 +1417,28 @@
     menu.hidden = !show;
     $('theme').setAttribute('aria-expanded', String(show));
   }
+  const THEME_IDS = new Set(THEMES.filter(Boolean).map((t) => t[0]));
   async function setTheme(themeId) {
+    if (!THEME_IDS.has(themeId)) themeId = isDarkTheme(themeId) ? 'dark' : 'light'; // тема из прошлых выпусков
     store.set('theme', themeId);
     applyPanelTheme(themeId);
     if (!PC.ready()) return;
-    const v = VC();
-    const [scheme, brightness] = String(themeId).split(':');
-    try {
-      if (typeof v.setTheme === 'function') {
-        await v.setTheme(scheme);
-        if (brightness) await PC.exec('window.brightness', { brightness }).catch(() => {});
-        return;
-      }
-    } catch { /* старая сборка — ниже запасной путь */ }
-    // Без своих тем — хотя бы светлый или тёмный интерфейс.
-    await PC.call('ui.set', { brightness: isDarkTheme(themeId) ? 'dark' : 'light' }).catch(() => {});
+    // Фирменная: панель и рамка страницы в цветах Dewiar, сам редактор — тёмный.
+    await PC.call('ui.set', { brightness: themeId === 'brand' ? 'dark' : themeId }).catch(() => {});
   }
   window.addEventListener('resize', () => setTimeout(syncBackdrop, 50));
-  // Тема, которая сейчас на экране, как бы её ни выбрали: меню, настройки, кнопка в шапке.
-  async function shownTheme() {
-    const v = VC();
-    try { if (v && typeof v.currentTheme === 'function') return await v.currentTheme(); } catch { /* старая сборка */ }
-    return null;
-  }
+  // Яркость сменили в настройках редактора — панель подстраивается и запоминает её.
   async function watchTheme() {
     for (;;) {
-      await sleep(1000);
+      await sleep(2000);
       if (document.hidden || !PC.ready()) continue;
       try {
-        let id = await shownTheme();
-        // Для схем «Современная»/«Классическая» редактор сообщает только light/dark — пишем полностью.
+        const r = await PC.exec('prefs.get', { key: 'uiBrightness' });
+        const id = typeof r === 'string' ? r : r && (r.value ?? r.uiBrightness);
         const saved = store.get('theme', '');
-        if ((id === 'light' || id === 'dark') && saved.includes(':')) id = saved.split(':')[0] + ':' + id;
-        else if (id === 'light' || id === 'dark') id = 'modern:' + id;
-        // Тему сменили в редакторе — панель подстраивается и запоминает её.
-        if (id && (id !== store.get('theme', '') || root.dataset.theme !== panelThemeOf(id))) {
-          store.set('theme', id);
-          applyPanelTheme(id);
-          syncBackdrop();
-        }
+        if (!THEME_IDS.has(id) || id === saved || (saved === 'brand' && id === 'dark')) continue;
+        store.set('theme', id);
+        applyPanelTheme(id);
       } catch { /* не важно */ }
     }
   }
@@ -1521,15 +1522,7 @@
         if (!cur || cur === 'auto') await PC.exec('prefs.set', { key: 'interfaceLanguage', value: CFG.language });
       } catch { /* не страшно */ }
     }
-    const saved = store.get('theme', '');
-    const shown = await shownTheme().catch(() => null);
-    // Первый запуск — наша тема по умолчанию; дальше — то, что выбрано в редакторе.
-    if (!saved) await setTheme(CFG.defaultTheme);
-    else if (shown && shown !== saved && !((shown === 'light' || shown === 'dark') && saved.endsWith(':' + shown))) {
-      const full = (shown === 'light' || shown === 'dark') ? 'modern:' + shown : shown;
-      store.set('theme', full); applyPanelTheme(full);
-    }
-    else await setTheme(saved);
+    await setTheme(store.get('theme', '') || CFG.defaultTheme);
     if (store.get('open', CFG.openOnStart)) setOpen(true);
     Files.start();
     commands().catch(() => {});

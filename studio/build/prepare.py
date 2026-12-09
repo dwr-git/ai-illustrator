@@ -33,6 +33,15 @@ def edit(path, old, new, what, count=1):
     done.append(f'+ {what}')
 
 
+# 0. Служебная программа сборки исходного проекта (xtask: её зовёт trunk, чтобы разложить шрифты) читает при
+#    компиляции его файл .github/workflows/ci.yml. В репозитории он лежит как studio/upstream/ci.yml, чтобы
+#    GitHub не запускал чужие проверки; на время сборки кладём его на место.
+import shutil
+ci = ROOT / '.github/workflows/ci.yml'
+if not ci.exists():
+    shutil.copyfile(ROOT / 'studio/upstream/ci.yml', ci)
+    done.append('+ ci.yml исходного проекта для xtask')
+
 # 1. Сохранения отдаются странице («Мои файлы» на сервере), если она их берёт: window.STUDIO_SAVES(path, bytes) → true.
 edit('apps/vectorcraft-web/src/api.rs',
      'pub fn capture(path: &str, bytes: &[u8]) -> bool {\n',

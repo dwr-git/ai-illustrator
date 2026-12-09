@@ -65,6 +65,8 @@ for f in "$APP"/vectorcraft-plugin-worker*; do [[ -f "$f" ]] && cp "$f" "$WORK/$
 # The fixed name stays too, for a page from before (its boot module imports that).
 GLUE_NAME="$PART_STEM.js"
 cp "$GLUE" "$WORK/$NAME/app/$GLUE_NAME"
+# JavaScript the glue imports by relative path (wasm-bindgen snippets: eframe's text input helper).
+if [ -d "$APP/snippets" ]; then cp -R "$APP/snippets" "$WORK/$NAME/app/"; fi
 cp "$GLUE" "$WORK/$NAME/app/ai-illustrator.js"
 # The parts keep the content hash, so they can be cached forever. Their extension is one no server
 # knows: a server that recognised gzip might decode or label it, and the page inflates the parts.

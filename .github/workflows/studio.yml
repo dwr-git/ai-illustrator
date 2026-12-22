@@ -25,7 +25,7 @@ jobs:
   build:
     name: AI Вектор (браузер)
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     env:
       TRUNK_VERSION: 0.21.14
       AI_ILLUSTRATOR_BUILD: ${{ github.run_number }}
@@ -97,6 +97,9 @@ jobs:
           export CRAFT_FONTS_DIR="$GITHUB_WORKSPACE/craft-fonts"
           export AI_ILLUSTRATOR_FONTS_DIR="$RUNNER_TEMP/fonts"
           export CARGO_BUILD_JOBS=3
+          # Машине GitHub (4 ядра, 16 ГБ) общая оптимизация всей программы (ThinLTO) не по силам: сборка не
+          # укладывалась в два часа. Без неё программа чуть больше, работает так же.
+          export CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=32
           studio/build/package.sh
 
       - name: Сохранить zip в Artifacts

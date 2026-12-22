@@ -125,6 +125,17 @@ for _, _en, _ru in _ours:
 _c.write_text(_s, encoding='utf-8')
 done.append(f'+ уроки по-русски: {_n} строк')
 
+# 4z. Меньше программа — быстрее загрузка страницы, и сборке хватает памяти: окна, команды и редкие форматы собираются
+#     «на размер», рисование и геометрия — по-прежнему на скорость.
+_cargo = ROOT / 'Cargo.toml'
+_s = _cargo.read_text(encoding='utf-8')
+if '[profile.release.package.vectorcraft-ui-egui]' not in _s:
+    _s += ''.join(f'\n[profile.release.package.vectorcraft-{c}]\nopt-level = "s"\n' for c in ('ui-egui', 'engine', 'tools', 'mcp', 'plugins', 'js', 'eps', 'pdf', 'svg', 'cad', 'metafile'))
+    _cargo.write_text(_s, encoding='utf-8')
+    done.append('+ сборка на размер')
+else:
+    done.append('= сборка на размер')
+
 # 5. Название программы в русском интерфейсе.
 ru = ROOT / 'crates/ui-egui/src/i18n/ru.tsv'
 lines = ru.read_text(encoding='utf-8').split('\n')

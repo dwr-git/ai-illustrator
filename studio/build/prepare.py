@@ -140,6 +140,10 @@ for i, line in enumerate(lines):
 have = {tuple(l.split('\t', 2)[:2]) for l in lines if l.count('\t') >= 2 and not l.startswith('#')}
 extra = [('', 'VectorCraft', NAME), ('', 'Loading VectorCraft…', f'Загрузка {NAME}…')]
 extra += [(c, e, r.replace('VectorCraft', NAME)) for c, e, r in _ours]
+# Слова общих элементов (выбор цвета, списки, окна): studio/i18n/ru-common.tsv, одна таблица на все наши программы.
+_mine = {(c, e) for c, e, _ in extra}
+extra += [tuple(l.split('\t')) for l in (ROOT / 'studio/i18n/ru-common.tsv').read_text(encoding='utf-8').split('\n')
+          if l.count('\t') == 2 and not l.startswith('#') and tuple(l.split('\t')[:2]) not in _mine]
 add = ['\t'.join(e) for e in extra if (e[0], e[1]) not in have]
 if add:
     while lines and lines[-1] == '':

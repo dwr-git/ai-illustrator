@@ -43,6 +43,12 @@ jobs:
           path: craft-fonts
           lfs: true
 
+      - name: Место на диске и подкачка (сборка большая, машине не хватало памяти)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          sudo fallocate -l 14G /swap-studio && sudo chmod 600 /swap-studio && sudo mkswap /swap-studio && sudo swapon /swap-studio
+          free -g; df -h /
+
       - name: Rust для WebAssembly
         uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable; сборка берёт версию из rust-toolchain.toml
         with:
@@ -90,6 +96,7 @@ jobs:
         run: |
           export CRAFT_FONTS_DIR="$GITHUB_WORKSPACE/craft-fonts"
           export AI_ILLUSTRATOR_FONTS_DIR="$RUNNER_TEMP/fonts"
+          export CARGO_BUILD_JOBS=3
           studio/build/package.sh
 
       - name: Сохранить zip в Artifacts

@@ -86,6 +86,45 @@ edit('crates/ui-egui/src/chrome.rs', 'Trailing::Discord => Some(1),', 'Trailing:
 edit('crates/ui-egui/src/brand.rs', 'assets/app-icon/hicolor/128x128/apps/ai.storyteller.vectorcraft.png',
      'assets/app-icon/ai-illustrator-mark-128.png', 'значок программы')
 
+# 4б. Стартовый экран: А4 первым, без чужого сообщества; новый документ — А4 в миллиметрах; имена по-русски.
+H = 'crates/ui-egui/src/canvas/home.rs'
+edit(H, 'const TEMPLATES: [&str; 6] = ["Letter", "A4", "Web 1920×1080", "Phone 390×844", "Postcard", "Social Square Post 1080×1080"];',
+     'const TEMPLATES: [&str; 6] = ["A4", "A3", "Web 1920×1080", "Phone 390×844", "Social Square Post 1080×1080", "Letter"];', 'стартовый экран: А4 первым')
+edit(H, 'Template::new(s.name.clone(), s.name.clone(), s.size_label())', 'Template::new(s.name.clone(), crate::i18n::tr(app.ui_language(), &s.name).to_string(), s.size_label())', 'стартовый экран: названия размеров')
+edit(H, 'if !discord.is_empty() {', 'if !discord.is_empty() && !discord.starts_with("https://studio.invalid") {', 'стартовый экран: без сообщества')
+edit('crates/engine/src/cmd/newdoc.rs', '            name: "Letter".into(),\n            width: 612.0,\n            height: 792.0,\n            units: Unit::Points,',
+     '            name: "A4".into(),\n            width: 210.0 * 72.0 / 25.4,\n            height: 297.0 * 72.0 / 25.4,\n            units: Unit::Millimeters,', 'новый документ — А4, мм')
+edit('crates/engine/src/session/documents.rs', 'format!("Untitled-{}", self.untitled_counter', 'format!("Без имени-{}", self.untitled_counter', 'имя нового документа', 2)
+for _f, _n in (('crates/engine/src/cmd/newdoc.rs', 1), ('crates/engine/src/cmd/layer.rs', 3), ('crates/ui-egui/src/dialogs/artboard_options.rs', 1)):
+    edit(_f, 'format!("Artboard {}"', 'format!("Монтажная область {}"', 'имена монтажных областей: ' + _f.rsplit('/', 1)[1], _n)
+# Единицы: «мм» и «см».
+D = 'crates/doc/src/units.rs'
+edit(D, '            Unit::Millimeters => "mm",\n            Unit::Centimeters => "cm",\n', '            Unit::Millimeters => "мм",\n            Unit::Centimeters => "см",\n', 'единицы: мм и см')
+edit(D, '        "mm" => Some(Unit::Millimeters),\n        "cm" => Some(Unit::Centimeters),\n', '        "mm" | "мм" => Some(Unit::Millimeters),\n        "cm" | "см" => Some(Unit::Centimeters),\n', 'единицы: ввод')
+edit(D, '    fn named_in(units: &[Unit], name: &str) -> Option<Unit> {\n', '''    fn named_in(units: &[Unit], name: &str) -> Option<Unit> {
+        // Studio: the suffixes are Russian, the commands still say "mm" and "cm".
+        let name = match name.trim().to_lowercase().as_str() {
+            "mm" | "мм" => "millimeters",
+            "cm" | "см" => "centimeters",
+            _ => name,
+        };
+''', 'единицы: имена в командах')
+# Шрифты со страницы: мост window.__aiillustratorNative.addFont.
+shutil.copyfile(ROOT / 'studio/bridge/studio_bridge.rs', ROOT / 'apps/vectorcraft-web/src/studio_bridge.rs')
+edit('apps/vectorcraft-web/src/main.rs', 'mod fonts;\n', 'mod fonts;\n#[cfg(target_arch = "wasm32")]\nmod studio_bridge;\n', 'мост страницы')
+edit('apps/vectorcraft-web/src/web.rs', '                crate::fonts::spawn_background_fonts(ctx.clone());\n', '                crate::fonts::spawn_background_fonts(ctx.clone());\n                crate::studio_bridge::install(ctx.clone());\n', 'мост страницы включён')
+# Уроки панели «Обучение» — по-русски, прямо в тексте уроков.
+_ours = [l.split('\t') for l in (ROOT / 'studio/i18n/ru.tsv').read_text(encoding='utf-8').split('\n') if l.count('\t') == 2 and not l.startswith('#')]
+_c = ROOT / 'crates/ui-egui/src/panels/learn/catalog.rs'
+_s = _c.read_text(encoding='utf-8')
+_n = 0
+for _, _en, _ru in _ours:
+    if f'"{_en}"' in _s:
+        _s = _s.replace(f'"{_en}"', f'"{_ru}"')
+        _n += 1
+_c.write_text(_s, encoding='utf-8')
+done.append(f'+ уроки по-русски: {_n} строк')
+
 # 5. Название программы в русском интерфейсе.
 ru = ROOT / 'crates/ui-egui/src/i18n/ru.tsv'
 lines = ru.read_text(encoding='utf-8').split('\n')
@@ -100,13 +139,14 @@ for i, line in enumerate(lines):
         changed += 1
 have = {tuple(l.split('\t', 2)[:2]) for l in lines if l.count('\t') >= 2 and not l.startswith('#')}
 extra = [('', 'VectorCraft', NAME), ('', 'Loading VectorCraft…', f'Загрузка {NAME}…')]
+extra += [(c, e, r.replace('VectorCraft', NAME)) for c, e, r in _ours]
 add = ['\t'.join(e) for e in extra if (e[0], e[1]) not in have]
 if add:
     while lines and lines[-1] == '':
         lines.pop()
     lines += add + ['']
 ru.write_text('\n'.join(lines), encoding='utf-8')
-done.append(f'+ название в ru.tsv: {changed} строк')
+done.append(f'+ название в ru.tsv: {changed} строк, наших строк: {len(add)}')
 
 print('prepare.py:', NAME)
 for d in done:

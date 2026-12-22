@@ -66,12 +66,30 @@ jobs:
       - name: Проверить JavaScript панели
         run: for f in studio/web/*.js; do node --check "$f"; done
 
+      - name: Шрифты для документов
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-liberation fonts-crosextra-carlito
+          mkdir -p "$RUNNER_TEMP/fonts"
+          # Liberation (ширины Times New Roman, Arial, Courier New), Carlito (Calibri) и популярные шрифты с кириллицей (SIL OFL).
+          for f in $(fc-list -f '%{file}\n' | grep -E '/(liberation|crosextra)/.*\.ttf$' | sort -u); do cp "$f" "$RUNNER_TEMP/fonts/"; done
+          cp /usr/share/doc/fonts-liberation/copyright "$RUNNER_TEMP/fonts/LICENSE-Liberation.txt"
+          cp /usr/share/doc/fonts-crosextra-carlito/copyright "$RUNNER_TEMP/fonts/LICENSE-Carlito.txt"
+          python3 studio/build/fonts.py craft-fonts "$RUNNER_TEMP/web-fonts"
+          for d in ptsans ptserif roboto open-sans montserrat merriweather playfair-display oswald rubik comfortaa caveat lobster unbounded; do
+            for f in "$RUNNER_TEMP/web-fonts/fonts/$d"/*.ttf; do cp "$f" "$RUNNER_TEMP/fonts/"; done
+            cp "$RUNNER_TEMP/web-fonts/fonts/$d/OFL.txt" "$RUNNER_TEMP/fonts/LICENSE-$d.txt"
+          done
+          ls -la "$RUNNER_TEMP/fonts"
+          test "$(ls "$RUNNER_TEMP"/fonts/*.ttf | wc -l)" -ge 20
+
       - name: Номер сборки в описании
         run: sed -i "0,/^## Сборка [0-9]* —/s//## Сборка ${AI_ILLUSTRATOR_BUILD} —/" studio/CHANGES.ru.md
 
       - name: Собрать сайт
         run: |
           export CRAFT_FONTS_DIR="$GITHUB_WORKSPACE/craft-fonts"
+          export AI_ILLUSTRATOR_FONTS_DIR="$RUNNER_TEMP/fonts"
           studio/build/package.sh
 
       - name: Сохранить zip в Artifacts

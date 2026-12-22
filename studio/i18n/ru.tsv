@@ -1,0 +1,760 @@
+# AI Вектор: наш перевод строк, которых нет в русском переводе исходного проекта.
+# UTF-8: контекст<TAB>английский<TAB>русский. Уроки панели «Обучение» подставляются прямо в их текст.
+	Offset Objects	Сместить объекты
+	Match Objects	Уравнять объекты
+	Group by Row	Группировать по рядам
+	Add Artboard Guides	Добавить направляющие монтажной области
+	Mark Bounds of Each	Отметить границы каждого
+	Active Artboard	Активная монтажная область
+	Offset Objects…	Сместить объекты…
+	Match Objects…	Уравнять объекты…
+	Group by Row…	Группировать по рядам…
+	Add Artboard Guides…	Добавить направляющие монтажной области…
+	Mark Bounds of Each…	Отметить границы каждого…
+	Row (Left to Right)	Ряд (слева направо)
+	Column (Top to Bottom)	Столбец (сверху вниз)
+	Group By:	Группировать по:
+	Key Object	Ключевой объект
+	Top Object	Верхний объект
+	Bottom Object	Нижний объект
+	Match To:	Уравнять по:
+	Artboards:	Монтажные области:
+	Corner Marks	Угловые метки
+	Geometric Bounds	Геометрические границы
+	Visual Bounds	Видимые границы
+	Bounds:	Границы:
+	Choose Size, Rotation or Stacking Order.	Выберите размер, поворот или порядок наложения.
+	The selection has no key object.	В выделении нет ключевого объекта.
+	Tick Width or Height.	Отметьте ширину или высоту.
+	Release In:	Освободить в:
+	Nothing is selected.	Ничего не выделено.
+	Release All Containers	Освободить все контейнеры
+	Release All Containers…	Освободить все контейнеры…
+	Issues	Замечания
+	Show Affected Artwork	Показать затронутые объекты
+	Any Color	Любой цвет
+	Tints of a Swatch	Оттенки образца
+	Swatch:	Образец:
+	Make a global or spot swatch first.	Сначала создайте глобальный или плашечный образец.
+	The minimum is above the maximum.	Минимум больше максимума.
+	Randomize Fill Colors	Случайные цвета заливки
+	Randomize Fill Colors…	Случайные цвета заливки…
+	Top Center	Сверху по центру
+	Left Center	Слева по центру
+	Right Center	Справа по центру
+	Bottom Center	Снизу по центру
+	Targets:	Мишени:
+	Inset:	Отступ:
+	Ink:	Краска:
+	Type Size:	Размер текста:
+	Place:	Место:
+	Values	Значения
+	Flood Fill	Залить
+	Flood Fill Artboards…	Залить монтажные области…
+	Flood Fill Artboards	Залить монтажные области
+	Current Fill	Текущая заливка
+	Layer:	Слой:
+	Name the layer.	Назовите слой.
+	There is no current fill.	Текущей заливки нет.
+	Exported {n} document	Экспортировано документов: {n}
+	Exported {n} documents	Экспортировано документов: {n}
+	Traced {n} image	Трассировано изображений: {n}
+	Traced {n} images	Трассировано изображений: {n}
+	Select Affected Objects	Выделить затронутые объекты
+	Head	Наконечник
+	Shaft	Стержень
+	Point	Точка
+	Tail	Хвост
+	Tip	Кончик
+	Tangents:	Касательные:
+	Connect tangents	Соединить касательными
+	Sides	Стороны
+	Add Inscribed Circle	Добавить вписанную окружность
+	Centerline…	Осевая линия…
+	In	Внутрь
+	Incoming handle	Входящая направляющая
+	Out	Наружу
+	Outgoing handle	Исходящая направляющая
+	Circle Center	Центр окружности
+	Circle Radii Lines	Радиусы окружности
+	Snap Tolerance	Расстояние привязки
+	Snap Tolerance:	Расстояние привязки:
+	Snap When Smart Guides Are Off	Привязывать без быстрых направляющих
+	Selected {n} linked image	Выделено связанных изображений: {n}
+	Selected {n} linked images	Выделено связанных изображений: {n}
+	Selected {n} embedded image	Выделено встроенных изображений: {n}
+	Selected {n} embedded images	Выделено встроенных изображений: {n}
+	Selected {n} missing image	Выделено потерянных изображений: {n}
+	Selected {n} missing images	Выделено потерянных изображений: {n}
+	Selected {n} image	Выделено изображений: {n}
+	Selected {n} images	Выделено изображений: {n}
+	Edit Points Only…	Править только точки…
+	Edit Points Only	Править только точки
+	The quick brown fox jumps over the lazy dog	Съешь ещё этих мягких французских булок
+	Sample Text:	Образец текста:
+	Every Style	Все начертания
+	Label Each Font	Подписать каждый шрифт
+	Margin:	Поле:
+	Create Font Sheet	Создать лист шрифтов
+	Create Font Sheet…	Создать лист шрифтов…
+	Type a sample text.	Введите образец текста.
+	By Stacking Order	По порядку наложения
+	Whole Text	Весь текст
+	Numbers in Text	Числа в тексте
+	Step:	Шаг:
+	Shuffle Numbers	Перемешать числа
+	Zeros	Нули
+	Leading Zeros	Ведущие нули
+	Digits:	Цифр:
+	Make Numbers Sequence	Нумеровать по порядку
+	Make Numbers Sequence…	Нумеровать по порядку…
+	Open a document to convert lengths.	Откройте документ, чтобы пересчитать размеры.
+	AI Integrations	Помощники
+	Couldn't save {title} automatically: {error}	Не удалось автоматически сохранить {title}: {error}
+	No artwork selected.	Ничего не выделено.
+	Partially selected.	Выделено частично.
+	Anchors selected.	Выделены опорные точки.
+	Segments selected.	Выделены сегменты.
+	Character Alternates	Варианты символа
+	The swatch no longer exists.	Этого образца больше нет.
+	Pixel grid	Пиксельная сетка
+	Ruler guides	Направляющие
+	Angled Guide	Наклонная направляющая
+	Perspective grid hidden.	Сетка перспективы скрыта.
+	Custom size and units	Свой размер и единицы
+	Recent Files	Недавние файлы
+	Snapped to the horizontal and vertical gridlines	Привязано к обеим линиям сетки
+	Snapped to a horizontal gridline	Привязано к горизонтальной линии сетки
+	Snapped to a vertical gridline	Привязано к вертикальной линии сетки
+	No longer aligned to the grid	Больше не выровнено по сетке
+	Documents	Документы
+	Move Toolbar	Переместить панель
+	Flip Arc (C)	Перевернуть дугу (C)
+	Action	Действие
+	Object highlight	Подсветка объекта
+	Type side	Сторона текста
+	Selection dots	Точки выделения
+	Concept to Vector	Эскиз в вектор
+	Concept to Vector…	Эскиз в вектор…
+	Move Bar	Переместить панель
+	Digit	Цифра
+	The clipboard holds no text to paste	В буфере обмена нет текста
+	Takes what you type	Принимает то, что вы печатаете
+	Live Corners not picked	Живые углы не выбраны
+	Shape widgets	Элементы управления фигурой
+	Corner highlight	Подсветка угла
+	Live Corners	Живые углы
+	Bounding box	Ограничивающая рамка
+	Scroll	Прокрутка
+	Click again	Щёлкните ещё раз
+	Alt+Shift+Drag	Alt+Shift+перетаскивание
+	Up/Down	Вверх/вниз
+	Shift+Arrow	Shift+стрелка
+	Double-click the tool	Двойной щелчок по инструменту
+	Up or Down	Вверх или вниз
+	Arrow keys	Клавиши со стрелками
+	Scribble	Каракули
+	Drag outside a corner	Перетаскивание снаружи угла
+	Point at a path	Наведите на контур
+	Alt+Shift+Click	Alt+Shift+щелчок
+	Status Bar	Строка состояния
+	Zoom Presets	Масштабы
+	Isolation mode	Режим изоляции
+	Isolation path	Путь изоляции
+	Open-source vector illustration in pure Rust.	Векторный редактор для работы в браузере.
+	End	Конец
+	Rename Button	Переименовать кнопку
+	Label:	Подпись:
+	Compact Tools	Компактные инструменты
+	Rename Button…	Переименовать кнопку…
+	Remove from Toolbar	Убрать с панели
+	Remove Command	Убрать команду
+	Add Command	Добавить команду
+	Search Commands	Поиск команд
+	Type to find a command	Введите название команды
+	No matching commands	Таких команд нет
+	Add Menu Item	Добавить пункт меню
+	Source Folder	Исходная папка
+	Destination Folder	Папка назначения
+	Pick a menu item	Выберите пункт меню
+	Menu Items	Пункты меню
+	Enter a name for the action	Введите имя операции
+	Speed	Скорость
+	Enter a name	Введите имя
+	Reference Point:	Опорная точка:
+	This artboard was removed.	Эта монтажная область удалена.
+	Select at least two objects to blend.	Для перехода выделите не меньше двух объектов.
+	Steps	Шаги
+	Rotation relative to	Поворот относительно
+	Hue Jitter	Разброс цветового тона
+	Saturation Jitter	Разброс насыщенности
+	Brightness Jitter	Разброс яркости
+	Width: Maximum	Ширина: максимум
+	Width: Mode	Ширина: режим
+	Scale: Maximum	Масштаб: максимум
+	Scale: Mode	Масштаб: режим
+	Tiles	Элементы
+	Key Color	Основной цвет
+	Brush Preview	Просмотр кисти
+	Tangent to Start Path	По касательной к начальному контуру
+	Variations:	Вариации:
+	Block	Блок
+	Sample	Образец
+	Text files	Текстовые файлы
+	Layout	Макет
+	Place By:	Располагать по:
+	Top-Left Corner	Левый верхний угол
+	Scale (%):	Масштаб (%):
+	Mirror Horizontally	Отразить по горизонтали
+	Mirror Vertically	Отразить по вертикали
+	Copies per Row:	Копий в ряду:
+	Spacing (mm):	Промежуток (мм):
+	Connection	Подключение
+	Connection:	Подключение:
+	Send	Отправить
+	Dotted	Точка
+	Filled	Заливка
+	Tick	Засечка
+	Line Weight	Толщина линии
+	Arrow Scale	Масштаб стрелки
+	Extension Line Weight	Толщина выносной линии
+	Extension Offset	Отступ выносной линии
+	Extension	Выносная линия
+	Extension Length	Длина выносной линии
+	Text Offset	Отступ текста
+	Extension Line Color	Цвет выносной линии
+	Text Color	Цвет текста
+	Line Type	Тип линии
+	Arrow Style	Вид стрелки
+	Font Style	Начертание
+	Alignment	Выравнивание
+	Dimension Type	Тип размера
+	Infinite	Бесконечный
+	Canvas:	Холст:
+	Superscript Size:	Размер надстрочных:
+	Superscript Position:	Положение надстрочных:
+	Subscript Size:	Размер подстрочных:
+	Subscript Position:	Положение подстрочных:
+	Tones	Тона
+	External References	Внешние ссылки
+	Not found: {path}	Не найдено: {path}
+	Locate…	Найти…
+	DXF and DWG Drawings	Чертежи DXF и DWG
+	DWG Options	Параметры DWG
+	Adjustments	Коррекция
+	Texture:	Текстура:
+	Texture File	Файл текстуры
+	Editable EPS	Редактируемый EPS
+	Filename Pattern	Шаблон имени файла
+	Metadata	Метаданные
+	Relinked {n} image; {name} couldn't be relinked: {reason}	Перепривязано изображений: {n}; {name} — не удалось: {reason}
+	Dash 1:	Штрих 1:
+	Dash 2:	Штрих 2:
+	Dash 3:	Штрих 3:
+	Dash 4:	Штрих 4:
+	Dash 5:	Штрих 5:
+	Gap 1:	Промежуток 1:
+	Gap 2:	Промежуток 2:
+	Gap 3:	Промежуток 3:
+	Gap 4:	Промежуток 4:
+	Gap 5:	Промежуток 5:
+	Align Corners	Выровнять углы
+	Align to Corners and Ends:	Выровнять по углам и концам:
+	Max Radius	Наибольший радиус
+	Max. Radius:	Наиб. радиус:
+	Channel 1:	Канал 1:
+	Channel 2:	Канал 2:
+	Channel 3:	Канал 3:
+	Channel 4:	Канал 4:
+	Light/Dark Balance:	Баланс светлого и тёмного:
+	Align to Path:	Выровнять по контуру:
+	Height/Width:	Высота/ширина:
+	Flip Columns:	Отразить столбцы:
+	One per Object:	По одному на объект:
+	Fidelity	Точность
+	Smoothness:	Сглаживание:
+	Gradient stop	Точка градиента
+	Spread	Распространение
+	Color Picker...	Палитра цветов...
+	Color mode	Цветовой режим
+	Designs	Дизайны
+	Column Type	Тип столбца
+	Prefix	Префикс
+	Hybrid	Гибридный
+	Scattered	Рассеянный
+	Elliptical	Эллиптический
+	Screening	Растрирование
+	Minimum Dot	Наименьшая точка
+	Seed	Начальное число
+	Pen color	Цвет пера
+	Page preview	Просмотр страницы
+	Reduction	Сокращение цветов
+	Linked files	Связанные файлы
+	Min	Мин.
+	Max	Макс.
+	Word Spacing	Интервал между словами
+	Letter Spacing	Интервал между буквами
+	Glyph Scaling	Масштаб символов
+	Add to	Добавить в
+	Apply to All ({n} more missing)	Применить ко всем (ещё не хватает: {n})
+	Too small	Слишком мало
+	Smaller than the art on the clipboard ({size})	Меньше объектов в буфере обмена ({size})
+	Artboard Layout	Расположение монтажных областей
+	Gap Length	Длина промежутка
+	Folder Name	Имя папки
+	Packaged {n} file	Собрано файлов: {n}
+	Packaged {n} files	Собрано файлов: {n}
+	Last Filter…	Последний фильтр…
+	Apply Last Filter	Применить последний фильтр
+	Edit Generated Art…	Изменить созданную графику…
+	Preset	Набор
+	Printer Options	Параметры принтера
+	Send PDF directly (bypass driver)	Отправить PDF напрямую (мимо драйвера)
+	Placement	Размещение
+	Printer Default	Как у принтера
+	Data Format:	Формат данных:
+	Trim Marks	Метки обреза
+	Registration Marks	Приводочные метки
+	Color Bars	Цветовые шкалы
+	Page Information	Сведения о странице
+	Printer's Marks Type:	Вид меток:
+	Trim Mark Weight:	Толщина меток обреза:
+	Proof setups	Параметры цветопробы
+	No comments	Комментариев нет
+	Add Around Object	Добавить вокруг объекта
+	Color display	Показ цвета
+	New Color	Новый цвет
+	No window is open.	Нет открытого окна.
+	No document is open.	Нет открытого документа.
+	Select a Repeater.	Выберите повтор.
+	Repeater	Повтор
+	Repeater Tool	Инструмент «Повтор»
+	Repeater Style	Стиль повтора
+	Make Template Repeater	Создать повтор по шаблону
+	Minimum Scale	Наименьший масштаб
+	Maximum Scale	Наибольший масштаб
+	Space X:	Промежуток X:
+	Space Y:	Промежуток Y:
+	Shift X:	Сдвиг X:
+	Shift Y:	Сдвиг Y:
+	Extent W:	Размах Ш:
+	Extent H:	Размах В:
+	Content	Содержимое
+	Content:	Содержимое:
+	Geometry:	Геометрия:
+	Copy Geometry	Копировать геометрию
+	Paste Geometry	Вставить геометрию
+	Adjustment…	Коррекция…
+	Clipped Content	Обрезанное содержимое
+	Distorted	Искажённый
+	Choose Symbol	Выбрать символ
+	Add Symbol	Добавить символ
+	Move Earlier	Раньше
+	Move Later	Позже
+	Sources	Источники
+	Light Settings	Освещение
+	Downloaded {n} file	Скачано файлов: {n}
+	Downloaded {n} files	Скачано файлов: {n}
+	Checking the document…	Проверяю документ…
+	Ignore Fill Areas	Не учитывать заливки
+	Pick Color From	Взять цвет из
+	Size by Edge Length	Размер по длине стороны
+	Edge Length:	Длина стороны:
+	Keep Stroke	Сохранить обводку
+	Horizontal Gap	Промежуток по горизонтали
+	Vertical Gap	Промежуток по вертикали
+	Measure Gaps Between	Измерять промежутки между
+	Cut Contours	Контуры реза
+	Cut Layer	Слой реза
+	Cut Stroke Swatch	Образец обводки реза
+	Fill the Artboard	Заполнить монтажную область
+	Every Other Column	Через столбец
+	Every Other Row	Через ряд
+	Bridges	Перемычки
+	By Spacing	По промежутку
+	Bridge Count	Число перемычек
+	Bridge Width	Ширина перемычки
+	Evenly Along the Path	Равномерно по контуру
+	Step and Repeat	Шаг и повтор
+	Step and Repeat…	Шаг и повтор…
+	Code	Код
+	Select an SVG filter	Выберите фильтр SVG
+	Imported {n} SVG filter	Импортировано фильтров SVG: {n}
+	Imported {n} SVG filters	Импортировано фильтров SVG: {n}
+	The document has no artboards	В документе нет монтажных областей
+	Hex Color	Цвет HEX
+	Platform	Платформа
+	Character Set	Кодировка
+	Art box	Рамка объекта
+	Join to Open Path Ends	Соединять с концами открытых контуров
+	Scale mode	Режим масштаба
+	Side 1	Сторона 1
+	Side 2	Сторона 2
+	Total Width	Общая ширина
+	Follow Preferences	Как в настройках
+	Workspace Options	Параметры рабочей среды
+	Workspace Options…	Параметры рабочей среды…
+	PNG Image	Изображение PNG
+	ZIP Archive	Архив ZIP
+	Clear selection	Снять выделение
+	Family	Семейство
+	Style name	Имя стиля
+	Origin	Начало
+	Exported {n} file to {folder}	Экспортировано файлов: {n} — в {folder}
+	Exported {n} files to {folder}	Экспортировано файлов: {n} — в {folder}
+	Spelling and hyphenation	Орфография и переносы
+	Language Packs	Языковые пакеты
+	Suggestion	Вариант
+	Hide Curvature Comb	Скрыть график кривизны
+	Show Curvature Comb	Показать график кривизны
+	Hide Missing Links	Скрыть потерянные связи
+	Show Missing Links	Показать потерянные связи
+	Apply {filter}	Применить: {filter}
+	Coming Soon	Скоро
+	No Recent Fonts	Недавних шрифтов нет
+	Save Changes to File Automatically	Сохранять изменения в файл автоматически
+	Use Profile Defaults	Как в профиле
+	Cut…	Резка…
+	Cutting	Резка
+	Add Registration Marks	Добавить приводочные метки
+	Radial…	По кругу…
+	Grid…	Сеткой…
+	Mirror…	Зеркально…
+	Make…	Создать…
+	Create Font…	Создать шрифт…
+	Saved Selection	Сохранённое выделение
+	Saved View	Сохранённый вид
+	Production Preflight	Проверка перед печатью
+	SVG Source	Код SVG
+	Swatch Strip	Полоса образцов
+	Horizontal Align Outside Left	Выровнять снаружи слева
+	Horizontal Align Outside Right	Выровнять снаружи справа
+	Vertical Align Outside Top	Выровнять снаружи сверху
+	Vertical Align Outside Bottom	Выровнять снаружи снизу
+	Vertical Push Together	Сдвинуть вплотную по вертикали
+	Horizontal Push Together	Сдвинуть вплотную по горизонтали
+	Toolbar: Add Command	Панель: добавить команду
+	Toolbar: Remove Command	Панель: убрать команду
+	Toolbar: Rename Button	Панель: переименовать кнопку
+	Increase Arc Size	Увеличить дугу
+	Decrease Arc Size	Уменьшить дугу
+	Focus Selection Properties	Перейти к свойствам выделения
+	Set Workspace Units	Единицы рабочей среды
+	Import Workspace…	Импорт рабочей среды…
+	Export Workspace…	Экспорт рабочей среды…
+	Scale by Percentage…	Масштаб в процентах…
+	Switch Selection Tools	Переключить инструмент выделения
+	Add to Quick Actions	Добавить в быстрые действия
+	Remove from Quick Actions	Убрать из быстрых действий
+	Move Quick Action	Переместить быстрое действие
+	Reset Quick Actions	Сбросить быстрые действия
+	List Quick Actions	Список быстрых действий
+	More Quick Actions	Другие быстрые действия
+	Edit Quick Actions	Изменить быстрые действия
+	Cancel Place	Отменить размещение
+	Cancel Font Search	Отменить поиск шрифта
+	Show all options	Показать все параметры
+	Hide thumbnails	Скрыть миниатюры
+	Show fewer options	Меньше параметров
+	Dock	Закрепить
+	Align To	Выровнять по
+	Align by Optical Center	Выровнять по оптическому центру
+	Duplicate Items	Дублировать элементы
+	Delete Items	Удалить элементы
+	Duplicate Stroke	Дублировать обводку
+	Delete Stroke	Удалить обводку
+	Duplicate Fill	Дублировать заливку
+	Delete Fill	Удалить заливку
+	Hide Stroke	Скрыть обводку
+	Show Stroke	Показать обводку
+	Hide Fill	Скрыть заливку
+	Show Fill	Показать заливку
+	Delete Effects	Удалить эффекты
+	Delete Effect	Удалить эффект
+	Hide Effect	Скрыть эффект
+	Show Effect	Показать эффект
+	Edit Effect…	Изменить эффект…
+	Characters fill swatch	Образец заливки символов
+	Click to choose a swatch	Щёлкните, чтобы выбрать образец
+	Export {count} Assets…	Экспорт ресурсов: {count}…
+	Remove {count} Assets	Удалить ресурсы: {count}
+	Export Asset…	Экспорт ресурса…
+	Select Artwork on Canvas	Выделить на холсте
+	Duplicate Brushes	Дублировать кисти
+	Delete Brushes	Удалить кисти
+	Add This Color to Swatches	Добавить цвет в образцы
+	Save Color Group to Swatches	Сохранить группу цветов в образцы
+	Harmony wheel	Круг гармонии
+	Theme colors	Цвета темы
+	Hex with Alpha	HEX с прозрачностью
+	CMYK Values	Значения CMYK
+	Copy Color As	Копировать цвет как
+	Used {n} time	Использован раз: {n}
+	Used {n} times	Использован раз: {n}
+	Document colors	Цвета документа
+	Color vision preview	Как видят при дальтонизме
+	Insert Selected	Вставить выбранное
+	Copied the CSS of {n} object	Скопирован CSS объектов: {n}
+	Copied the CSS of {n} objects	Скопирован CSS объектов: {n}
+	(No artwork selected)	(Ничего не выделено)
+	Copied the value	Значение скопировано
+	Overprints	Наложение красок
+	Flattener options	Параметры сведения
+	Insert Glyph	Вставить глиф
+	Apply Alternate	Применить вариант
+	Revert To Default Forms	Вернуть обычные формы
+	Contour Gradient	Градиент по контуру
+	Inward	Внутрь
+	Outward	Наружу
+	Gradient Fill	Градиентная заливка
+	No gradient to save	Нет градиента для сохранения
+	Gradient Preset	Набор градиента
+	Aa	Аа
+	Step to This State	Перейти к этому состоянию
+	Add Bookmark	Добавить закладку
+	Edit Bookmark…	Изменить закладку…
+	Remove Bookmark	Удалить закладку
+	Show Bookmarks Only	Только закладки
+	Tracing Settings	Параметры трассировки
+	Select art	Выделить объект
+	Target {row}	Назначить {row}
+	Select art of {row}	Выделить объекты: {row}
+	Release Guide	Освободить направляющую
+	Dark Blue	Тёмно-синий
+	My Library	Моя библиотека
+	Relinked {n} image	Перепривязано изображений: {n}
+	Relinked {n} images	Перепривязано изображений: {n}
+	Updated {n} image	Обновлено изображений: {n}
+	Updated {n} images	Обновлено изображений: {n}
+	Replaced {n} image	Заменено изображений: {n}
+	Replaced {n} images	Заменено изображений: {n}
+	No matching images	Подходящих изображений нет
+	Broke {n} link	Разорвано связей: {n}
+	Broke {n} links	Разорвано связей: {n}
+	Embedded {n} linked file	Встроено файлов: {n}
+	Embedded {n} linked files	Встроено файлов: {n}
+	Embedded {n} image	Встроено изображений: {n}
+	Embedded {n} images	Встроено изображений: {n}
+	Copy Location	Копировать путь
+	Turn Off	Выключить
+	Turn On	Включить
+	Image Resolution	Разрешение изображения
+	Missing font; fallback will be used	Шрифта нет; будет использована замена
+	Missing font style; closest style will be used	Начертания нет; будет использовано ближайшее
+	Text past the frame will be left out	Текст за рамкой не попадёт в результат
+	Linked file is missing	Связанный файл не найден
+	Linked file changed; update it before delivery	Связанный файл изменился; обновите его
+	Image resolution is below the minimum	Разрешение изображения ниже допустимого
+	Needs attention	Требует внимания
+	Preflight Options	Параметры проверки
+	Minimum PPI:	Наименьшее ppi:
+	Active Artboard Only	Только активная монтажная область
+	Recheck	Проверить снова
+	Open a document to check it before delivery.	Откройте документ, чтобы проверить его.
+	Findings	Замечания
+	Select and Zoom	Выделить и показать
+	Result: {n}	Результатов: {n}
+	Results: {n}	Результатов: {n}
+	Pivot	Точка вращения
+	Move Left	Сдвинуть влево
+	Move Right	Сдвинуть вправо
+	Complexity	Сложность
+	Segment Angle	Угол сегмента
+	Open a document to see its properties.	Откройте документ, чтобы увидеть его свойства.
+	Path Nodes	Узлы контура
+	Amplitude:	Амплитуда:
+	Copy Scale:	Масштаб копии:
+	Rotate by Path	Поворачивать по контуру
+	Proportional Scaling	Пропорциональный масштаб
+	Insert at Center	Вставить в центр
+	Reversed	Наоборот
+	Random Seed:	Случайное число:
+	Base X:	Основа X:
+	Base Y:	Основа Y:
+	Randomize	Случайно
+	Along Path	Вдоль контура
+	Dispersed	Вразброс
+	Matching fonts	Похожие шрифты
+	Apply Font	Применить шрифт
+	Copy Line	Копировать строку
+	Hide Plate	Скрыть форму
+	Show Plate	Показать форму
+	Show Only This Plate	Только эта форма
+	ICC Profiles	Профили ICC
+	Do you want to reset profiles?	Сбросить профили?
+	Remove Event	Удалить событие
+	Open a document to edit its SVG source.	Откройте документ, чтобы править его код SVG.
+	Graphic handles	Маркеры
+	Material files	Файлы материалов
+	Image files	Файлы изображений
+	Base Color	Основной цвет
+	Ambient Occlusion	Фоновое затенение
+	Emission	Свечение
+	Tile Horizontally	Повторять по горизонтали
+	Tile Vertically	Повторять по вертикали
+	Horizontal Offset	Смещение по горизонтали
+	Vertical Offset	Смещение по вертикали
+	Height Strength	Сила рельефа
+	Material Properties	Свойства материала
+	Use Artwork Color	Цвет объекта
+	Texture Maps	Карты текстур
+	Add…	Добавить…
+	Material File…	Файл материала…
+	Texture Folder…	Папка текстур…
+	Import Material	Импорт материала
+	New Material	Новый материал
+	Material	Материал
+	Clear Material	Убрать материал
+	Export Material	Экспорт материала
+	Remove from Library	Удалить из библиотеки
+	Remove this material from your library?	Удалить материал из библиотеки?
+	Resolution (ppi):	Разрешение (ppi):
+	Raster Settings	Параметры растра
+	Raster Settings…	Параметры растра…
+	Object type	Тип объекта
+	Rendered	Визуализация
+	Low Quality	Низкое качество
+	Medium Quality	Среднее качество
+	High Quality	Высокое качество
+	Star Properties:	Звезда:
+	Line Length	Длина линии
+	Line Angle	Угол линии
+	Pie Start Angle	Начальный угол сектора
+	Pie End Angle	Конечный угол сектора
+	Side Length	Длина стороны
+	Vertical Shear	Наклон по вертикали
+	Nothing selected	Ничего не выделено
+	Opacity mask thumbnails	Миниатюры маски непрозрачности
+	Data sources	Источники данных
+	Top Right Corner	Правый верхний угол
+	Bottom Right Corner	Правый нижний угол
+	Bottom Left Corner	Левый нижний угол
+	Corner options	Параметры углов
+	Rounding	Скругление
+	Stroke: click to edit the gradient, Shift-click for the color mixer	Обводка: щелчок — градиент, Shift+щелчок — смеситель цвета
+	Fill: click to edit the gradient, Shift-click for the color mixer	Заливка: щелчок — градиент, Shift+щелчок — смеситель цвета
+	Ctrl-Click to Select Objects Behind	Ctrl+щелчок выделяет объекты позади
+	Scroll Sideways with Ctrl + Wheel	Ctrl+колёсико прокручивает вбок
+	Artboard Guides with Ctrl + Ruler Drag	Ctrl при вытягивании из линейки — направляющая монтажной области
+	Automatic Render Threads	Потоки отрисовки автоматически
+	Language unavailable	Язык недоступен
+	Eyedropper Options…	Параметры пипетки…
+	Perspective Grid Options…	Параметры сетки перспективы…
+	Snap to Glyph Options…	Параметры привязки к глифам…
+	Separate the words with commas.	Разделяйте слова запятыми.
+	Browser storage	Хранилище браузера
+	Transparency Grid Preview	Просмотр сетки прозрачности
+	Reset All Warning Dialogs	Снова показывать все предупреждения
+	Reset All Preferences…	Сбросить все настройки…
+	Preferences File	Файл настроек
+	Increments	Приращения
+	Drawing and Editing Paths	Рисование и правка контуров
+	Objects and Transform	Объекты и трансформация
+	Mouse, Trackpad and Keyboard	Мышь, тачпад и клавиатура
+	Anchor Points, Handles, and Bounding Box Display	Опорные точки, направляющие и рамка
+	Enable Rubber Band For	Показывать «резинку» для
+	Type Objects	Текстовые объекты
+	Text Highlights	Подсветка текста
+	Object Identification	Распознавание объектов
+	Highlights and Labels	Подсветка и подписи
+	Panels and Tools	Панели и инструменты
+	Memory	Память
+	Opening Files	Открытие файлов
+	Art is larger than the imageable area	Рисунок больше области печати
+	Open a recovered copy of “{title}”?	Открыть восстановленную копию «{title}»?
+	Open a Copy	Открыть копию
+	Discarded {n} recovered document	Удалено восстановленных документов: {n}
+	Discarded {n} recovered documents	Удалено восстановленных документов: {n}
+	Restored {n} recovered document: save it to keep it	Восстановлено документов: {n} — сохраните, чтобы не потерять
+	Restored {n} recovered documents: save them to keep them	Восстановлено документов: {n} — сохраните, чтобы не потерять
+	Finding matching fonts	Ищу похожие шрифты
+	Tracing images…	Трассирую изображения…
+	Reading the installed fonts…	Читаю установленные шрифты…
+	Set Opacity to {percent}%	Непрозрачность {percent}%
+	Dialogs	Окна
+	Shortcut set	Набор клавиш
+	Shortcut sets	Наборы клавиш
+	Route	Маршрут
+	Arrowhead	Стрелка
+	Round Sizes	Округлять размеры
+	Crop Box	Рамка кадрирования
+	Tracing the image	Трассирую изображение
+	Commit Text	Закончить ввод текста
+	Type Bullet	Вставить маркер
+	Type Copyright Sign	Вставить знак ©
+	Type Ellipsis	Вставить многоточие
+	Type Paragraph Sign	Вставить знак абзаца
+	Type Section Sign	Вставить знак параграфа
+	Type Trademark Sign	Вставить знак ™
+	Type Registered Sign	Вставить знак ®
+	Type En Dash	Вставить короткое тире
+	Type Em Dash	Вставить длинное тире
+	Update check is not supported in the web browser.	Обновления ставит администратор сайта.
+	Essentials	Основная среда
+	Essentials Classic	Основная среда (классическая)
+	Automation	Автоматизация
+	Printing and Proofing	Печать и цветопроба
+	Tracing	Трассировка
+	Typography	Типографика
+	Painting	Рисование
+	Web	Веб
+	Touch	Сенсорный экран
+	Workspace exported	Рабочая среда экспортирована
+	Points	Пункты
+	Picas	Пики
+	Inches	Дюймы
+	Millimeters	Миллиметры
+	Centimeters	Сантиметры
+	Pixels	Пиксели
+	Letter	Letter
+	Postcard	Открытка
+	Best of VectorCraft	Основы
+	Draw and color a shape	Нарисовать и раскрасить фигуру
+	Choose the [Rectangle tool] in the toolbar.	Выберите [Прямоугольник] на панели инструментов.
+	Drag on the artboard to draw a rectangle.	Протяните мышью по листу — появится прямоугольник.
+	With the rectangle still selected, click a color in the Swatches panel to fill it.	Пока прямоугольник выделен, щёлкните цвет в панели «Образцы» — фигура зальётся.
+	Click the Stroke box under the tools, then click another swatch to color the outline.	Щёлкните квадрат «Обводка» под инструментами и выберите другой образец — окрасится контур.
+	Combine shapes into one	Объединить фигуры в одну
+	Choose the [Ellipse tool] and draw two circles that overlap.	Выберите [Эллипс] и нарисуйте два пересекающихся круга.
+	Choose the [Selection tool] and drag across both circles to select them.	Выберите [Выделение] и обведите оба круга.
+	Choose the [Shape Builder tool] and drag across the parts you want to merge.	Выберите [Создание фигур] и проведите по частям, которые нужно объединить.
+	Add a headline	Добавить заголовок
+	Choose the [Type tool] and click on the artboard.	Выберите [Текст] и щёлкните по листу.
+	Type a few words, then press Escape to finish.	Введите несколько слов и нажмите Escape.
+	Pick a font and a size in the Character panel.	Выберите шрифт и размер в панели «Символ».
+	Draw and build	Рисование и построение
+	Draw paths with the Pen	Контуры инструментом «Перо»
+	Choose the [Pen tool].	Выберите [Перо].
+	Click to place corner points, or drag to pull out a curve.	Щелчок ставит угловую точку, протягивание — кривую.
+	Click the first point again to close the shape, or press Enter to leave it open.	Щёлкните первую точку, чтобы замкнуть фигуру, или нажмите Enter, чтобы оставить открытой.
+	Draw smooth curves	Плавные кривые
+	Choose the [Curvature tool].	Выберите [Кривизна].
+	Click to place points: the path bends smoothly through each one.	Ставьте точки щелчками: контур плавно пройдёт через каждую.
+	Choose the [Direct Selection tool] and drag a point to reshape the curve.	Выберите [Прямое выделение] и потяните точку, чтобы изменить кривую.
+	Sketch with the Pencil	Набросок карандашом
+	Choose the [Pencil tool].	Выберите [Карандаш].
+	Drag to draw a freehand line.	Проведите линию от руки.
+	Choose the [Smooth tool] and drag along the line to even it out.	Выберите [Сглаживание] и проведите вдоль линии.
+	Apply color	Цвет
+	Fill and stroke	Заливка и обводка
+	Select an object with the [Selection tool].	Выделите объект инструментом [Выделение].
+	Click the Fill box under the tools, then pick a color in the Color panel.	Щёлкните квадрат «Заливка» под инструментами и выберите цвет в панели «Цвет».
+	Click the double arrow beside the boxes to swap the fill and the stroke.	Двойная стрелка рядом меняет местами заливку и обводку.
+	Add a gradient	Добавить градиент
+	Choose the [Gradient tool] and click the object to give it a gradient.	Выберите [Градиент] и щёлкните по объекту.
+	Drag across the object to set the gradient's direction and length.	Протяните по объекту — это направление и длина градиента.
+	Copy colors from other art	Скопировать цвет с другого объекта
+	Select the object to color with the [Selection tool].	Выделите нужный объект инструментом [Выделение].
+	Choose the [Eyedropper tool] and click the art whose colors you want.	Выберите [Пипетка] и щёлкните объект с нужным цветом.
+	Set type	Текст
+	Flow text into a shape	Текст внутри фигуры
+	Draw a rectangle for the text to fill with the [Rectangle tool].	Нарисуйте прямоугольник для текста инструментом [Прямоугольник].
+	Choose the [Area Type tool] and click the rectangle's edge.	Выберите [Текст в области] и щёлкните край прямоугольника.
+	Type or paste your text: it wraps inside the shape.	Введите или вставьте текст: он переносится внутри фигуры.
+	Type along a path	Текст по контуру
+	Draw a curved path with the [Pen tool].	Нарисуйте кривую инструментом [Перо].
+	Choose the [Type on a Path tool] and click the path.	Выберите [Текст по контуру] и щёлкните кривую.
+	Type your text: it follows the path.	Введите текст: он пойдёт вдоль кривой.
+	Turn type into shapes	Превратить текст в фигуры
+	Select a text object with the [Selection tool].	Выделите текст инструментом [Выделение].
+	Choose Type › Create Outlines to turn its letters into paths.	Выберите «Текст › Преобразовать в кривые»: буквы станут контурами.

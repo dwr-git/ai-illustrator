@@ -38,6 +38,23 @@ cp "$ROOT/studio/web/.htaccess" "$APP/studio/"
 cp "$ROOT/studio/web/favicon.png" "$ROOT/studio/web/favicon-16.png" "$ROOT/studio/web/favicon.ico" "$ROOT/studio/web/apple-touch-icon.png" "$APP/"
 python3 "$ROOT/studio/build/make_labels.py" "$APP/studio/ru-labels.json"
 
+# Metric-compatible open fonts (Liberation for Times New Roman, Arial and Courier New, Carlito for
+# Calibri): the page installs them into the editor at start-up, so publications
+# set in those fonts break lines and pages as they were laid out. AI_ILLUSTRATOR_FONTS_DIR is a folder of
+# .ttf files and their licences (CI fills it, see .github/workflows/studio.yml).
+mkdir -p "$APP/fonts"
+if [ -n "${AI_ILLUSTRATOR_FONTS_DIR:-}" ] && [ -d "$AI_ILLUSTRATOR_FONTS_DIR" ]; then
+  cp "$AI_ILLUSTRATOR_FONTS_DIR"/*.ttf "$APP/fonts/"
+  cp "$AI_ILLUSTRATOR_FONTS_DIR"/*.txt "$APP/fonts/" 2>/dev/null || true
+fi
+python3 - "$APP/fonts" <<'PY'
+import json, os, sys
+d = sys.argv[1]
+fonts = sorted(f for f in os.listdir(d) if f.lower().endswith(".ttf"))
+json.dump({"fonts": [{"file": f, "size": os.path.getsize(os.path.join(d, f))} for f in fonts]}, open(os.path.join(d, "manifest.json"), "w"))
+print(f"fonts: {len(fonts)} file(s)")
+PY
+
 # The assistant's PHP: api/ next to index.html.
 mkdir -p "$APP/api"
 cp "$ROOT"/studio/api/*.php "$APP/api/"

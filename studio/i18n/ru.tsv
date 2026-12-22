@@ -758,3 +758,11 @@
 	Turn type into shapes	Превратить текст в фигуры
 	Select a text object with the [Selection tool].	Выделите текст инструментом [Выделение].
 	Choose Type › Create Outlines to turn its letters into paths.	Выберите «Текст › Преобразовать в кривые»: буквы станут контурами.
+	gzip the file: smaller, not readable as text (saves default to Preferences → File Handling → Use Compression)	Сжать файл: он станет меньше
+	also save each artboard (of range) to a file of its own beside this one, <name>-<artboard>.<ext>, holding that artboard and the art on it	Сохранить ещё и каждую монтажную область отдельным файлом рядом
+	carry the ICC profiles the document is tagged with that were loaded from files (Edit → Assign Profile), so the document keeps them where they aren't installed	Положить в файл цветовые профили документа: на другом компьютере цвета не изменятся
+	keep the linked files' own pixels in the file (they stay linked), not just a preview: the document shows them in full where the files can't be found	Положить в файл связанные изображения целиком: они будут видны, даже если сами файлы не найдутся
+	write the artwork as PDF pages that other apps show; false keeps only the native document (smaller, faster; other apps show empty pages)	Рисунок смогут показать программы, которые открывают PDF. Без этого файл меньше, но другие программы увидят пустую страницу
+	embed a PNG preview of the first artboard (at most 1024 pixels on its longer side) for file browsers; false leaves it out (a smaller file)	Добавить картинку для просмотра в списке файлов
+	the format version to write: 6 (the newest, which only a document with an infinite canvas needs), or 5, 4, 3, 2 or 1 for older VectorCraft versions (1 and 2 are never compressed; newer features they don't know are lost there; a document with an infinite canvas can't be written below 6). Default: 6 for a document with an infinite canvas, else 5	Версия формата. Более старая нужна только для старых версий программы
+	also carry a PDF of every artboard, for apps that read PDF (a larger file)	Добавить в файл PDF для программ, которые его открывают; файл станет больше

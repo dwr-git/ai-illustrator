@@ -1329,22 +1329,14 @@
       const asked = saveAsNext || (!!d.saveAs && !fresh.has(known));
       saveAsNext = false;
       fresh.delete(known);
-      let name = !asked && mine.has(known) ? known : null;
-      let overwrite = !!name;
+      // Имя уже выбрано в окне «Сохранить как» редактора: второй раз не спрашиваем.
+      const name = asked ? appName : known;
       try {
-        if (!name) {
-          const choice = await askName(asked && mine.has(known) ? 'Сохранить как' : 'Сохранить на сервере', known, 'Файл появится в «Моих файлах».', 'На компьютер');
-          if (choice === ASK_ALT) {
-            if (downloadBytes(appName, bytes)) toast('Файл «' + appName + '» скачан на компьютер.');
-            return;
-          }
-          if (!choice) { notSaved(appName, bytes); return; }
-          name = withExt(choice, appName);
+        if (!mine.has(name) || (asked && name !== last)) {
           if (!list.length) await refresh().catch(() => {});
-          if (list.some((f) => f.name === name) && !mine.has(name) && !window.confirm(`Файл «${name}» уже есть в «Моих файлах». Заменить его?`)) { notSaved(appName, bytes); return; }
-          overwrite = true;
+          if (list.some((f) => f.name === name) && !window.confirm(`Файл «${name}» уже есть в «Моих файлах». Заменить его?`)) { notSaved(appName, bytes); return; }
         }
-        const r = await upload(name, bytes, overwrite);
+        const r = await upload(name, bytes, true);
         mine.add(r.name);
         last = r.name;
         if (r.name !== appName) alias.set(appName, r.name); else alias.delete(appName);
@@ -1355,8 +1347,8 @@
         if (!$('files').hidden) { await refresh().catch(() => {}); render(); updateFoot(); }
       } catch (e) {
         // Документ не должен пропасть: если сервер не принял его, файл сразу скачивается на компьютер.
-        Recovery.put({ name: name || appName, data: bytes, time: Date.now() });
-        downloadBytes(name || appName, bytes);
+        Recovery.put({ name, data: bytes, time: Date.now() });
+        downloadBytes(name, bytes);
         if (e.login) toast('Войдите в систему, чтобы сохранять файлы на сервере. Файл скачан на компьютер.', true);
         else toast('Не удалось сохранить на сервере: ' + String(e.message).replace(/\.+$/, '') + '. Файл скачан на компьютер.', true);
       }
@@ -1516,6 +1508,11 @@
     for (;;) {
       await sleep(2000);
       if (document.hidden || !PC.ready()) continue;
+      try {
+        const ui = await PC.call('ui.inspect');
+        const d = Array.isArray(ui.documents) && ui.activeDocument != null ? ui.documents[ui.activeDocument] : null;
+        document.title = d && d.title ? `${String(d.title).replace(/\*$/, '')}${d.dirty ? ' •' : ''} — AI Вектор` : 'AI Вектор';
+      } catch { /* редактор занят */ }
       try {
         const r = await PC.exec('prefs.get', { key: 'uiBrightness' });
         const id = typeof r === 'string' ? r : r && (r.value ?? r.uiBrightness);

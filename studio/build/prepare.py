@@ -125,6 +125,24 @@ for _, _en, _ru in _ours:
 _c.write_text(_s, encoding='utf-8')
 done.append(f'+ уроки по-русски: {_n} строк')
 
+# 4y. Подсказки к параметрам сохранения: переведённые — показываем, технические английские — нет. Рабочая среда — по-русски.
+_o = 'crates/ui-egui/src/dialogs/save_options.rs'
+edit(_o, '    let row = |kind| Param::new(o.name, label.clone(), kind).tooltip(o.description);\n', '    let row = |kind| with_tip(Param::new(o.name, label.clone(), kind), o.description);\n', 'подсказки сохранения (1)')
+edit(_o, 'let check = Param::new(o.name, label.trim_end_matches(\':\').to_string(), ParamKind::bool(false)).tooltip(o.description);',
+     'let check = with_tip(Param::new(o.name, label.trim_end_matches(\':\').to_string(), ParamKind::bool(false)), o.description);', 'подсказки сохранения (2)')
+edit(_o, '/// The row or rows of option `o` of format `f`: a menu', """/// `param` with the translated tooltip `text`; without a translation the technical English text stays out.
+fn with_tip(param: Param, text: &'static str) -> Param {
+    let shown = crate::i18n::t(text);
+    if shown == text { param } else { param.tooltip(shown.to_owned()) }
+}
+
+/// The row or rows of option `o` of format `f`: a menu""", 'подсказки сохранения (3)')
+edit('crates/ui-egui/src/workspaces.rs', '    let shown = WorkspaceSwitcher::new(&app.ui.workspaces.set).commands(rows)', """    let mut set = app.ui.workspaces.set.clone();
+    for w in &mut set.builtin {
+        w.name = crate::i18n::t(&w.name).to_owned();
+    }
+    let shown = WorkspaceSwitcher::new(&set).commands(rows)""", 'название рабочей среды')
+
 # 4z. Меньше программа — быстрее загрузка страницы, и сборке хватает памяти: окна, команды и редкие форматы собираются
 #     «на размер», рисование и геометрия — по-прежнему на скорость.
 _cargo = ROOT / 'Cargo.toml'

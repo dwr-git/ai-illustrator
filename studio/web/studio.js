@@ -1179,7 +1179,7 @@
       knows: (n) => files.has(key(n)),
       forget: (n) => files.delete(key(n)),
       // Спрашивает папку и имя. Возвращает имя файла или null, если человек передумал.
-      async saveAs(name, bytes) {
+      async saveAs(name, bytes, doc) {
         if (typeof window.showSaveFilePicker === 'function') {
           let h = null;
           try { h = await window.showSaveFilePicker({ suggestedName: name }); } catch (e) {
@@ -1189,6 +1189,7 @@
           if (h) {
             await write(h, bytes);
             files.set(key(h.name), h);
+            if (doc) files.set(key(doc), h); // вкладка редактора сохраняет прежнее имя
             files.set(key(name), h); // в окне браузера имя могли поменять, а вкладка редактора помнит прежнее
             toast(`Сохранено на компьютер: «${h.name}». Ctrl+S теперь сохраняет в этот же файл.`);
             return h.name;
@@ -1421,7 +1422,7 @@
           const choice = await askName(`Куда сохранить «${name}»?`, name, '', asked ? 'place' : true);
           if (!choice) { notSaved(appName, bytes); return; }
           if (choice.disk) {
-            const put = await Disk.saveAs(withExt(choice.disk, appName), bytes);
+            const put = await Disk.saveAs(withExt(choice.disk, appName), bytes, appName);
             if (!put) { notSaved(appName, bytes); return; }
             confirmSaved(d);
             return;
